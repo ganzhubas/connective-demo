@@ -1,0 +1,77 @@
+<style>
+.maps{color:#00263e;font-family:'TildaSans',Arial,sans-serif;line-height:1.45}
+.maps *{box-sizing:border-box}
+.maps .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.maps section{padding:50px 0}
+.maps h1,.maps h2,.maps h3{font-family:'Circe',Arial,sans-serif;color:#00263e}
+.maps h1{font-size:40px;line-height:1.1;margin:0 0 16px;text-transform:uppercase;font-weight:700}
+.maps h1 span{color:#3bbfad}
+.maps h2{font-size:30px;line-height:1.2;margin:0 0 18px;text-transform:uppercase;font-weight:700}
+.maps h3{font-size:19px;margin:0 0 8px;font-weight:700}
+.maps p{margin:0 0 12px;font-size:17px}
+.maps .hero{background:#eef7f7;border-radius:30px;padding:40px;display:grid;grid-template-columns:5fr 6fr;gap:36px;align-items:center}
+.maps .hero p{font-size:20px}
+.maps .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.maps .btn{display:inline-block;padding:12px 26px;border-radius:30px;background:#3bbfad;color:#fff!important;font-family:'Circe',Arial,sans-serif;font-weight:600;font-size:17px;text-decoration:none}
+.maps .btn.alt{background:#fff;color:#00263e!important;border:2px solid #3bbfad;padding:10px 24px}
+.maps .pic{width:100%;height:auto;border-radius:20px;display:block}
+.maps .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.maps .split.rev>:first-child{order:2}
+.maps ul.lead{padding:0;margin:0;list-style:none}
+.maps ul.lead li{padding:10px 0;border-bottom:1px solid #d6e2e6;font-size:17px}
+.maps ul.lead li b{display:block}
+.maps .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.maps .grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.maps .card{background:#eef7f7;border-radius:24px;padding:24px}
+.maps .card p{font-size:16px;margin:0}
+.maps .show{padding:40px 0;border-top:1px solid #d6e2e6}
+.maps .show h3{font-size:24px;text-transform:uppercase}
+.maps .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.maps .stat{background:#fff;border:1px solid #d6e2e6;border-radius:20px;padding:20px;font-size:16px}
+.maps .stat b{display:block;font-size:34px;color:#3bbfad;font-family:'Circe',Arial,sans-serif}
+.maps .inds{display:flex;flex-wrap:wrap;gap:12px}
+.maps .inds span{background:#eef7f7;border-radius:30px;padding:10px 20px;font-size:17px}
+.maps details{border-bottom:1px solid #d6e2e6;padding:16px 0}
+.maps summary{font-size:19px;font-weight:600;cursor:pointer;font-family:'Circe',Arial,sans-serif}
+.maps details p{margin-top:10px}
+@media (max-width:860px){.maps .hero,.maps .split{grid-template-columns:minmax(0,1fr)}.maps .split.rev>:first-child{order:0}.maps .grid,.maps .grid.g2{grid-template-columns:minmax(0,1fr)}.maps h1{font-size:30px}.maps h2{font-size:23px}.maps .hero{padding:22px;border-radius:20px}.maps .hero p{font-size:18px}.maps section{padding:34px 0}.maps .stat b{font-size:26px}.maps .split>*{min-width:0}}
+.maps .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.maps .tiles .card h3{font-size:20px}
+.maps ul.prob{columns:2;column-gap:40px;padding:0;margin:0;list-style:none}
+.maps ul.prob li{break-inside:avoid;padding:10px 0 10px 28px;border-bottom:1px solid #d6e2e6;font-size:17px;position:relative}
+.maps ul.prob li:before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:50%;background:#3bbfad}
+.maps .show ul{margin:6px 0 0;padding-left:20px}.maps .show li{font-size:17px;margin:4px 0}
+@media (max-width:860px){.maps .tiles{grid-template-columns:minmax(0,1fr)}.maps ul.prob{columns:1}}
+</style>
+<div class="maps"><div class="wrap">
+<section style="padding-top:10px">
+<div class="hero"><div>
+<h1>MSA <span>APS</span></h1>
+<p>Стройте производственный план по мощностям, сменам и материалам в той же системе, где ведутся составы изделий и выдаются задания в цех.</p>
+<div class="btns"><a class="btn" href="#rec6418455901">Записаться на показ</a></div></div><img class="pic" src="https://static.tildacdn.com/tila6266-6533-4239-b538-643763663862/aps-hero.webp" alt="Производственный план по оборудованию на месяц в MSA и 3D-модель полуприцепа-зерновоза ЗВ-55-4"></div>
+
+</section>
+<section><div class="split"><div><h2>Что такое MSA APS?</h2>
+<p>MSA APS — часть платформы MSA для планирования производства с учётом ограниченных мощностей и материалов (APS). Система расписывает каждый заказ до операции, станка и исполнителя. Планирование работает в одной базе с данными об изделии (PLM) и управлением цехом (MES), поэтому план строится по выпущенным составам и техпроцессам, а отметки о выполнении сразу возвращаются в план.</p>
+</div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila6537-3835-4138-b135-613234306633/aps-what.webp" alt="Заказы на полуприцепы в плане MSA: срок готовности, дата запуска и выпуска"></div></section>
+<section><div class="split rev"><div><h2>Что нового в MSA APS</h2><p>Новые инструменты для планировщиков, продаж и снабжения.</p><ul class="lead"><li><b>Планирование по узкому месту.</b> MSA находит узкое место по загрузке и строит план вокруг него по методу «барабан — буфер — верёвка».</li><li><b>Причина каждой даты.</b> По каждой операции видно, что определило её дату: загрузка оборудования, ожидание материала или дата запуска.</li><li><b>«Что ускорить?»</b> MSA подбирает, что нужно для срока: дополнительные смены, ещё один станок или кооперация.</li><li><b>Срок для нового заказа.</b> Дата выпуска для заказа, который клиент ещё не подтвердил, считается по текущей загрузке без изменения плана.</li><li><b>Наладки на партию и переналадки по матрице.</b> Тпз учитывается один раз на партию, время переналадки между изделиями задаётся матрицей.</li><li><b>Проверка плана перед выдачей в цех.</b> План с перегрузкой или дефицитом материалов в цех не уходит.</li></ul><div class="btns"><a class="btn" href="#rec6418455901">Записаться на показ</a></div></div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila6535-3430-4364-b131-303934316261/aps-new.webp" alt="Окно новой версии сценария в MSA и узкое место плана — окрасочно-сушильная камера"></div></section>
+
+<section><h2>Основные возможности MSA APS</h2>
+<div class="grid"><div class="card"><h3>Планирование с учётом ограниченных мощностей</h3><p>Планируйте по мощности оборудования, квалификации персонала и графикам смен. Ремонты, ТО, праздники и отсутствие сотрудников учитываются.</p></div><div class="card"><h3>Обеспеченность материалами</h3><p>Операции планируются не раньше поступления материалов и ПКИ. Ожидаемые поставки учитываются по датам.</p></div><div class="card"><h3>Прямое и обратное планирование</h3><p>Планируйте от даты запуска или от срока сдачи. Если заказ не успевает, MSA называет возможную дату и причину.</p></div><div class="card"><h3>Партии и наладки</h3><p>Укрупняйте однотипные партии и передавайте детали на следующую операцию передаточными партиями. Тпз и переналадки учитываются в плане.</p></div><div class="card"><h3>Альтернативное оборудование и кооперация</h3><p>Ставьте операцию на взаимозаменяемые станки или по альтернативному маршруту. Часть операций передавайте на кооперацию.</p></div><div class="card"><h3>Сценарии «что если»</h3><p>Пересчитайте план с другими сроками, приоритетами, сменами и мощностями. Текущий план при этом не меняется.</p></div><div class="card"><h3>Сравнение вариантов плана</h3><p>Сравнивайте варианты по числу опаздывающих заказов, суммарному опозданию и срокам выпуска.</p></div><div class="card"><h3>Сменно-суточные задания</h3><p>Утверждённый план передаётся в цех заданиями на участок, станок и исполнителя. Отметки о выполнении возвращаются в план.</p></div><div class="card"><h3>Связь с PLM</h3><p>План строится по выпущенным составам изделий, маршрутам и нормам времени.</p></div></div>
+<div class="show split"><div><h3>План по заказам</h3><p>Диаграмма Ганта показывает каждый заказ до операции, под ней — загрузка рабочих центров по дням. Опаздывающие заказы собраны в списке «Требует внимания».</p></div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila6638-3236-4264-a436-313162396432/aps-s1-plan.webp" alt="Базовый план на 20 заказов полуприцепов: диаграмма Ганта, опаздывающие заказы и загрузка рабочих центров"></div><div class="show split rev"><div><h3>Загрузка оборудования</h3><p>Гант по рабочим центрам и загрузка по дням: до 85 %, 85–100 %, перегрузка. Перегрузку видно до того, как план уйдёт в цех.</p></div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila3361-6632-4038-a164-663334306437/aps-s2-gantt.webp" alt="Диаграмма Ганта по рабочим центрам и загрузка по дням в MSA"></div><div class="show split"><div><h3>Узкое место и причины опозданий</h3><p>По каждому опаздывающему заказу видно, на сколько дней он опаздывает и какая дата возможна. MSA показывает ресурс, который сильнее всего влияет на дату готовности плана.</p></div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila6431-3464-4532-b834-616361666334/aps-s3-late.webp" alt="Панель «Требует внимания»: опаздывающие заказы и окрасочно-сушильная камера как узкое место"></div><div class="show split rev"><div><h3>Сценарии</h3><p>Варианты плана считаются на тех же заказах: ремонт оборудования, дополнительная смена, перенос сроков. Сравните число опаздывающих заказов и утвердите лучший вариант.</p></div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila3965-3832-4563-b731-353062346462/aps-s5-scen.webp" alt="Два варианта плана: при ремонте дробеструйной камеры опаздывают 16 заказов, при окраске в три смены — ни одного"></div><div class="show split"><div><h3>Сроки заказов</h3><p>Заказы по договорным срокам, даты запуска и выпуска каждого заказа. Отдел продаж называет клиенту срок по текущей загрузке.</p></div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila3231-3062-4866-a662-613433396266/aps-s6-date.webp" alt="Заказы по договорным срокам и даты запуска и выпуска заказов в плане MSA"></div><div class="show split rev"><div><h3>Материалы</h3><p>Гант по материалам показывает, какие операции и когда потребляют каждый материал. При дефиците видны дата и операция, потребность в закупке выгружается в Excel.</p></div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila3036-3831-4661-a432-626634396334/aps-s7-mat.webp" alt="Диаграмма Ганта по материалам в плане MSA"></div>
+</section>
+
+<section><h2>Что даёт MSA APS</h2>
+<div class="grid"><div class="card"><h3>Выше соблюдение сроков</h3><p>Опоздание видно при расчёте плана, пока есть время что-то изменить.</p></div><div class="card"><h3>Меньше НЗП и запасов</h3><p>Материалы и ПКИ закупаются к дате операции.</p></div><div class="card"><h3>Выше пропускная способность</h3><p>План строится вокруг узкого места, перед ним всегда есть работа.</p></div><div class="card"><h3>Быстрый ответ клиенту</h3><p>Срок выпуска нового заказа считается по текущей загрузке.</p></div><div class="card"><h3>Меньше ручной работы</h3><p>MSA пересчитывает план при каждом изменении, таблицы Excel переписывать не нужно.</p></div><div class="card"><h3>Работа всех отделов на одних данных</h3><p>ПДО, продажи, снабжение и цех работают по одному плану.</p></div></div></section>
+<section><div class="split"><div><h2>Планируйте производство в MSA по мощностям и материалам</h2>
+<p>Результаты заказчиков платформы MSA:</p>
+<div class="stats two"><div class="stat"><b>до 30%</b>рост производительности</div><div class="stat"><b>до 80%</b>сокращение простоев оборудования</div><div class="stat"><b>до 50%</b>снижение объёмов запасов</div><div class="stat"><b>до 95%</b>сокращение срывов сроков исполнения заказов</div></div>
+</div><img loading="lazy" class="pic" src="https://static.tildacdn.com/tila3533-3461-4638-b736-613232343836/aps-stats.webp" alt="План с третьей сменой окраски без опаздывающих заказов и 3D-модель полуприцепа"></div></section>
+<section class="cases"><h2>Примеры внедрений</h2><p>Производства планируют работу в MSA по мощностям и материалам. Примеры наших заказчиков:</p>
+<div class="grid g2"><div class="card"><h3>Предприятие комплексной металлообработки</h3><p>Внедрена система планирования производства и управления цехом (APS/MES). Каждый заказ отслеживается на всех этапах.</p></div><div class="card"><h3>Крупное производство готовых продуктов питания</h3><p>Выполнен проект по внедрению системы планирования производства упакованной еды для крупной федеральной сети.</p></div></div></section>
+<section><h2>MSA APS для вашей отрасли</h2><p>MSA APS подходит каждому производству, где есть спецификации и техпроцессы. Малым, средним и крупным предприятиям.</p>
+<div class="inds"><span>Металлообработка</span><span>Машиностроение</span><span>Строительные материалы</span><span>Горная промышленность</span><span>Лёгкая промышленность</span><span>Фармацевтическая промышленность</span><span>Другие отрасли</span></div></section>
+<section><h2>Частые вопросы</h2>
+<details><summary>Чем MSA APS отличается от расчёта потребности (MRP) в учётной системе?</summary><p>Расчёт потребности считает материалы и сроки без учёта загрузки оборудования и персонала. MSA строит расписание каждой операции по рабочим центрам и сменам и учитывает материалы по датам.</p></details><details><summary>Есть ли связь с 1С и другими учётными системами (ERP)?</summary><p>Да. Обмен данными с 1С и другими учётными системами настраивает Connective при внедрении. Состав обмена обсуждаем на встрече.</p></details><details><summary>Можно ли поправить план вручную?</summary><p>Да. Операцию можно закрепить с указанием причины, у заказа — изменить срок или приоритет, срочный заказ — добавить в утверждённый план. Остальное MSA перепланирует.</p></details><details><summary>Как MSA находит узкое место?</summary><p>MSA считает загрузку каждого ресурса по неделям и выбирает ресурс с загрузкой выше порога (по умолчанию 85 %). План строится вокруг этого ресурса.</p></details><details><summary>Как MSA APS работает с цехом?</summary><p>Утверждённый план передаётся в цех сменно-суточными заданиями. Отметки о выполнении возвращаются в план, остаток работы перепланируется.</p></details><details><summary>Для каких предприятий подходит MSA APS?</summary><p>Для всех производств, где есть спецификации и техпроцессы: металлообработка, машиностроение, строительные материалы, горная, лёгкая и фармацевтическая промышленность и другие отрасли. Для малых, средних и крупных предприятий.</p></details><details><summary>Чем MSA APS отличается от других систем планирования?</summary><p>Планирование, данные об изделии (PLM) и управление цехом (MES) в MSA работают в одной базе. План строится по выпущенным составам и техпроцессам, а отметки о выполнении из цеха сразу попадают в план.</p></details>
+</section>
+</div></div>
