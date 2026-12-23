@@ -1,0 +1,124 @@
+<!-- Живая демка MSA под карточками продуктов на главной connective.one. Демка: https://ganzhubas.github.io/connective-demo/ (исходники — ganzhubas/connective-demo-src). -->
+<style>
+.cdemo{max-width:1200px;margin:0 auto;padding:24px 20px 72px;box-sizing:border-box;color:#00263E}
+.cdemo *{box-sizing:border-box}
+.cdemo [hidden]{display:none!important}
+.cdemo__card{padding:0}
+.cdemo__btn{display:flex;align-items:center;justify-content:center;height:45px;width:200px;border-radius:30px;font-family:'Circe',Arial,sans-serif;font-size:17px;font-weight:600;text-decoration:none}
+.cdemo__btn--main{background:#3BBFAD;color:#fff}
+.cdemo__btn--line{background:#fff;color:#00263E;border:1px solid #00263E}
+.cdemo__app{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,38,62,.14)}
+.cdemo__bar{display:flex;align-items:center;gap:12px;height:46px;padding:0 8px 0 16px;background:#00263E;color:#fff}
+.cdemo__dots{display:flex;gap:6px;flex:none}.cdemo__dots i{width:10px;height:10px;border-radius:50%;background:#2E5670}
+.cdemo__name{font:700 15px 'Circe',Arial,sans-serif;letter-spacing:.02em;color:#fff;flex:none}
+.cdemo__tabs{display:flex;align-self:stretch;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.cdemo__tabs::-webkit-scrollbar{display:none}
+.cdemo__tabs button{height:100%;padding:0 14px;border:0;border-bottom:3px solid transparent;background:transparent;color:#B9CCD8;font:600 15px 'Circe',Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.cdemo__tabs button:hover{color:#fff}
+.cdemo__tabs button[aria-selected="true"]{color:#fff;border-bottom-color:#3BBFAD;background:rgba(255,255,255,.06)}
+.cdemo__tools{display:flex;align-items:center;gap:2px;flex:none}
+.cdemo__icon{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#B9CCD8;cursor:pointer}
+.cdemo__icon:hover{background:rgba(255,255,255,.1);color:#fff}
+.cdemo__icon svg,.cdemo__tour svg{width:16px;height:16px;display:block}
+.cdemo__tabs button:focus-visible,.cdemo__icon:focus-visible,.cdemo a:focus-visible{outline:3px solid #3BBFAD;outline-offset:-3px}
+.cdemo__app.full{position:fixed;z-index:9999;inset:12px;border-radius:14px}
+.cdemo__app.full .cdemo__wrap{height:calc(100% - 46px)!important}
+.cdemo__app.closed .cdemo__wrap{height:0!important}
+body.cdemo-full{overflow:hidden}
+body.cdemo-full::before{content:"";position:fixed;inset:0;z-index:9998;background:rgba(0,38,62,.6)}
+@media (max-width:1000px){.cdemo__dots{display:none}.cdemo__tabs button{padding:0 10px;font-size:14px}}
+@media (max-width:900px){.cdemo__name{display:none}.cdemo__tour span{display:none}.cdemo__bar{padding-left:6px}}
+.cdemo__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px;min-height:46px}
+.cdemo__title{margin:0;flex:1 1 auto;font:700 38px/1.2 'Circe',Arial,sans-serif;text-transform:uppercase;color:#00263E}
+.cdemo__step{flex:1 1 300px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:600 17px/1.35 'TildaSans',Arial,sans-serif;color:#00263E}
+.cdemo__tour{position:relative;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;margin-right:4px;border:1px solid rgba(59,191,173,.65);border-radius:8px;background:transparent;color:#BFEDE6;font:600 14px 'Circe',Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.cdemo__tour:hover,.cdemo__tour[aria-pressed="true"]{background:#3BBFAD;border-color:#3BBFAD;color:#fff}
+.cdemo__tour:focus-visible{outline:3px solid #3BBFAD;outline-offset:2px}
+.cdemo__dot{position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#3BBFAD}
+.cdemo__dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3BBFAD;animation:cdemoPing 1.6s ease-out infinite}
+@keyframes cdemoPing{to{transform:scale(2.6);opacity:0}}
+.cdemo__arrow{margin-left:auto;font:600 15px 'Circe',Arial,sans-serif;color:#1F8F80;animation:cdemoNudge 1.4s ease-in-out infinite}
+@keyframes cdemoNudge{50%{transform:translateY(4px)}}
+.cdemo__tabs.sweep button{animation:cdemoSweep 2.4s ease-in-out 1}
+.cdemo__tabs.sweep button:nth-child(2){animation-delay:.2s}.cdemo__tabs.sweep button:nth-child(3){animation-delay:.4s}.cdemo__tabs.sweep button:nth-child(4){animation-delay:.6s}.cdemo__tabs.sweep button:nth-child(5){animation-delay:.8s}.cdemo__tabs.sweep button:nth-child(6){animation-delay:1s}.cdemo__tabs.sweep button:nth-child(7){animation-delay:1.2s}.cdemo__tabs.sweep button:nth-child(8){animation-delay:1.4s}
+@keyframes cdemoSweep{0%,40%,100%{color:#B9CCD8;background:transparent}15%{color:#fff;background:rgba(59,191,173,.35)}}
+.cdemo__capd{display:flex;gap:4px}.cdemo__capd i{width:18px;height:4px;border-radius:2px;background:#C9DCDF}.cdemo__capd i.on{background:#3BBFAD}
+.cdemo__cta{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;background:#00263E;color:#fff;border-radius:18px;padding:18px 22px;font:400 17px/1.45 'TildaSans',Arial,sans-serif}
+.cdemo__cta p{margin:0;flex:1 1 360px}.cdemo__cta b{font-weight:600}
+.cdemo__cta .cdemo__btn{width:auto;padding:0 26px}
+.cdemo__mcta{display:none!important;margin-top:12px;width:100%!important}
+@media (prefers-reduced-motion:reduce){.cdemo__dot::after,.cdemo__arrow,.cdemo__tabs.sweep button{animation:none}.cdemo__wrap{transition:none}}
+.cdemo__wrap{position:relative;background:#fff;overflow:hidden;height:clamp(500px,calc(100svh - 170px),700px);transition:height .25s}
+.cdemo__wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff;opacity:0;transition:opacity .4s}
+.cdemo__wrap.ready iframe{opacity:1}
+.cdemo__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.cdemo__pill{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#00263E;color:#fff;border-radius:30px;padding:10px 20px;font:600 15px 'Circe',Arial,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}
+.cdemo__wrap:hover .cdemo__pill{opacity:.92}.cdemo__wrap.active .cdemo__pill,.cdemo__wrap.touring .cdemo__pill{opacity:0}
+.cdemo__mnote{display:none;margin:10px 0 0;font:500 15px 'TildaSans',Arial,sans-serif;color:#00263E;opacity:.75;text-align:center}
+.t898__btn{transition:opacity .2s}body.cdemo-hover .t898__btn{opacity:0;pointer-events:none}
+.cdemo__mobile{display:none;width:100%;height:auto;aspect-ratio:4/5;background:#EEF7F7;border-radius:14px;box-shadow:0 12px 30px rgba(0,38,62,.14)}
+@media (max-width:760px){.cdemo{padding:16px 12px 48px}.cdemo__title{font-size:26px}.cdemo__head{min-height:0}.cdemo__app,.cdemo__cta{display:none!important}.cdemo__mcta{display:flex!important}.cdemo__mobile,.cdemo__mnote{display:block}}
+</style>
+<section class="cdemo">
+<div class="cdemo__card">
+<div class="cdemo__head"><h2 class="cdemo__title">Интерфейс MSA</h2><div class="cdemo__step" hidden aria-live="polite"><span class="cdemo__capt"></span><span class="cdemo__capd"></span></div><span class="cdemo__arrow" hidden>начните отсюда ↓</span></div>
+<div class="cdemo__app">
+<div class="cdemo__bar"><span class="cdemo__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cdemo__name">MSA</span><div class="cdemo__tabs" role="tablist" aria-label="Разделы MSA"><button role="tab" data-k="model" aria-selected="true">3D-модель</button><button role="tab" data-k="plm" aria-selected="false">Изделие</button><button role="tab" data-k="tech" aria-selected="false">Техпроцесс</button><button role="tab" data-k="streams" aria-selected="false">Маршрут</button><button role="tab" data-k="orders" aria-selected="false">Заказы</button><button role="tab" data-k="plan" aria-selected="false">План</button><button role="tab" data-k="shop" aria-selected="false">Цех</button><button role="tab" data-k="qc" aria-selected="false">ОТК</button></div><div class="cdemo__tools"><button class="cdemo__tour" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span>По шагам</span></button><button class="cdemo__icon cdemo__full" type="button" aria-label="Развернуть на весь экран" title="Развернуть на весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button><button class="cdemo__icon cdemo__min" type="button" aria-label="Свернуть" title="Свернуть"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10"/></svg></button></div></div>
+<div class="cdemo__wrap">
+<img class="cdemo__poster" data-src="https://ganzhubas.github.io/connective-demo/v2/poster.jpg" alt="">
+<iframe data-src="https://ganzhubas.github.io/connective-demo/v2/" aria-label="Живой интерфейс MSA: 3D-модель, изделие, техпроцесс, маршрут, заказы, план, цех, контроль ОТК" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+<span class="cdemo__pill" aria-hidden="true">Нажмите, чтобы управлять</span>
+</div>
+</div>
+<div class="cdemo__cta" hidden><p><b>Вы посмотрели все разделы: от 3D-модели до контроля ОТК.</b><br>Покажем то же самое на вашем изделии и ваших станках.</p><a class="cdemo__btn cdemo__btn--main" href="#rec1062689711" data-cta="demo">Записаться на показ</a></div>
+<video class="cdemo__mobile" data-src="https://ganzhubas.github.io/connective-demo/v2/mobile.mp4" data-poster="https://ganzhubas.github.io/connective-demo/v2/mobile-poster.jpg" muted autoplay loop playsinline preload="none" aria-label="Разделы MSA: 3D-модель, состав изделия, техпроцесс, производственный план, выдача заданий в цех, контроль ОТК"></video>
+<a class="cdemo__btn cdemo__btn--main cdemo__mcta" href="#rec1062689711" data-cta="mobile">Записаться на показ</a>
+<p class="cdemo__mnote">Живой интерфейс открывается на компьютере</p>
+</div>
+</section>
+<script>
+(function(){var w=document.querySelector('.cdemo__wrap');if(!w)return;var f=w.querySelector('iframe'),tabs=document.querySelectorAll('.cdemo__tabs button');
+/* Демку и заставку грузим только на широком экране, картинку для телефона — только на узком: скрытое не скачивается */
+function put(el){if(el&&!el.getAttribute('src'))el.setAttribute('src',el.getAttribute('data-src'))}
+function load(){if(window.matchMedia('(min-width:761px)').matches){put(w.querySelector('.cdemo__poster'));if(!f.getAttribute('src'))setTimeout(function(){w.classList.add('ready')},12000);put(f)}else{var v=document.querySelector('.cdemo__mobile');if(v&&!v.getAttribute('src')){v.setAttribute('poster',v.getAttribute('data-poster'));if(!v.canPlayType('video/mp4; codecs="avc1.42E01E"'))v.setAttribute('data-src',v.getAttribute('data-src').replace('.mp4','.webm'));put(v);v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
+/* Блок ниже первого экрана: грузим его, когда до него осталось меньше полутора экранов */
+if('IntersectionObserver' in window){var near=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){near.disconnect();load();window.addEventListener('resize',load)}},{rootMargin:'70% 0px'});near.observe(document.querySelector('.cdemo'))}else{load();window.addEventListener('resize',load)}
+/* Кнопка мессенджера в углу экрана не перекрывает демку, пока курсор над ней */
+w.addEventListener('mouseenter',function(){document.body.classList.add('cdemo-hover')});
+var seen={},interacted=false,touring=false,timer=0,stepI=0,shownCta=false,tourDone=false;
+var tourBtn=document.querySelector('.cdemo__tour'),arrow=document.querySelector('.cdemo__arrow'),cap=document.querySelector('.cdemo__step'),ttl=document.querySelector('.cdemo__title'),capt=cap.querySelector('.cdemo__capt'),capd=cap.querySelector('.cdemo__capd'),cta=document.querySelector('.cdemo__cta'),tabsBox=document.querySelector('.cdemo__tabs');
+var PLAY=tourBtn.innerHTML,app=document.querySelector('.cdemo__app'),fullB=app.querySelector('.cdemo__full'),minB=app.querySelector('.cdemo__min');
+/* Развернуть на весь экран и свернуть окно демки */
+function setFull(on){app.classList.toggle('full',on);document.body.classList.toggle('cdemo-full',on);fullB.setAttribute('aria-label',on?'Вернуть обычный размер':'Развернуть на весь экран');fullB.title=fullB.getAttribute('aria-label');if(on){app.classList.remove('closed');goal('demo_fullscreen')}}
+fullB.addEventListener('click',function(){touch();setFull(!app.classList.contains('full'))});
+minB.addEventListener('click',function(){touch();var c=!app.classList.contains('closed');if(c){setFull(false);stopTour()}app.classList.toggle('closed',c);minB.setAttribute('aria-label',c?'Развернуть окно':'Свернуть');minB.title=minB.getAttribute('aria-label')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&app.classList.contains('full'))setFull(false)});
+var STEPS=[['model','3D-модель пресс-формы: вращайте, разбирайте, скрывайте детали'],['plm','Состав изделия: детали и покупные изделия'],['tech','Техпроцесс детали: операции и нормы времени'],['streams','Маршрут: детали идут по операциям и сходятся на сборке'],['orders','Заказы клиентов со сроками и статусами'],['plan','Производственный план по станкам'],['shop','Выдача заданий в цех: операция и 3D-модель на телефоне'],['qc','Контроль ОТК: принять партию, забраковать или поставить на карантин']];
+/* Цели Метрики: сколько людей нажимают, проходят тур и доходят до заявки */
+function goal(n){try{if(window.ym&&window.mainMetrikaId)window.ym(window.mainMetrikaId,'reachGoal',n)}catch(e){}}
+function store(v){try{if(v===undefined)return localStorage.getItem('cdemoHintsDone');localStorage.setItem('cdemoHintsDone','1')}catch(e){return null}}
+function sel(k){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.k===k?'true':'false')});seen[k]=1;if(Object.keys(seen).length>=STEPS.length&&!shownCta)showCta()}
+function hideHints(){arrow.hidden=true;var d=tourBtn.querySelector('.cdemo__dot');if(d)d.remove();tabsBox.classList.remove('sweep')}
+function touch(){if(!interacted){interacted=true;goal('demo_click');store(1)}hideHints()}
+function showCta(){if(shownCta)return;shownCta=true;cta.hidden=false;goal('demo_all_sections')}
+function step(){var s=STEPS[stepI];sel(s[0]);f.contentWindow.postMessage({msaNav:s[0]},'*');capt.textContent='Шаг '+(stepI+1)+' из '+STEPS.length+'. '+s[1];capd.innerHTML='';for(var i=0;i<STEPS.length;i++){var x=document.createElement('i');if(i<=stepI)x.className='on';capd.appendChild(x)}
+timer=setTimeout(function(){stepI++;if(stepI<STEPS.length)step();else{stopTour();tourDone=true;goal('demo_tour_end');showCta()}},6000)}
+function startTour(auto){if(touring)return;hideHints();touring=true;stepI=0;cap.hidden=false;ttl.hidden=true;w.classList.add('touring');tourBtn.setAttribute('aria-pressed','true');tourBtn.innerHTML='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg><span>Стоп</span>';goal(auto?'demo_tour_auto':'demo_tour_start');step()}
+function stopTour(){if(!touring)return;clearTimeout(timer);touring=false;cap.hidden=true;ttl.hidden=false;w.classList.remove('touring');tourBtn.setAttribute('aria-pressed','false');tourBtn.innerHTML=PLAY}
+tourBtn.addEventListener('click',function(){var was=touring;touch();if(was)stopTour();else startTour(false)});
+/* Подсказки по очереди: подсветка вкладок → через 6 с кнопка тура со стрелкой → через 15 с тур запускается сам. Один раз; после первого действия не возвращаются. */
+var wide=window.matchMedia('(min-width:761px)').matches,calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches,started=false;
+if(wide&&!store()&&'IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(!e.isIntersecting||started)return;started=true;o.disconnect();
+tabsBox.classList.add('sweep');setTimeout(function(){tabsBox.classList.remove('sweep')},3600);
+setTimeout(function(){if(interacted||touring)return;var d=document.createElement('span');d.className='cdemo__dot';tourBtn.appendChild(d);arrow.hidden=false},6000);
+setTimeout(function(){if(interacted||touring||calm||document.visibilityState!=='visible')return;var r=w.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;startTour(true)},15000)})},{threshold:.4}).observe(w)}
+/* Кнопка заявки: к существующей форме внизу; в заявку добавляется скрытое поле, откуда пришёл человек */
+document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){goal(a.dataset.cta==='mobile'?'demo_mobile_cta':'demo_cta');var fm=document.querySelector('#rec1062689711 form');if(fm){var h=fm.querySelector('input[name="Источник"]');if(!h){h=document.createElement('input');h.type='hidden';h.name='Источник';fm.appendChild(h)}h.value=a.dataset.cta==='mobile'?'Ролик демо на телефоне':'Демо MSA: открыто разделов '+Object.keys(seen).length+' из '+STEPS.length+(tourDone?', автотур пройден':'');setTimeout(function(){var n=fm.querySelector('input[name="Name"]');if(n)n.focus({preventScroll:true})},900)}})});
+window.addEventListener('message',function(e){if(e.source!==f.contentWindow||!e.data)return;var d=e.data;
+if(d.msaReady)w.classList.add('ready');if(typeof d.msaSection==='string')sel(d.msaSection);
+if(typeof d.msaWheel==='number'&&isFinite(d.msaWheel))window.scrollBy(0,Math.max(-400,Math.min(400,d.msaWheel)));
+if(d.msaActive===true){w.classList.add('active');touch();stopTour()}});
+tabs.forEach(function(b){b.addEventListener('click',function(){touch();stopTour();sel(b.dataset.k);f.contentWindow.postMessage({msaNav:b.dataset.k},'*')})});
+w.addEventListener('mouseleave',function(){document.body.classList.remove('cdemo-hover');w.classList.remove('active');f.contentWindow.postMessage({msaActive:false},'*')});
+})();
+</script>
